@@ -2,9 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Fit & Focus 30-day challenge</title>
 <meta name="theme-color" content="#172a24">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Fit &amp; Focus">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* VOICE: warm, premium, encouraging; a private pact between two people.
@@ -29,7 +35,7 @@ input[type=number]{font:inherit;font-size:16px;width:100%;min-height:44px;border
 
 /* App */
 .mark{width:64px;height:64px;margin:0 auto 18px;border-radius:20px;background:linear-gradient(145deg,#29483b,#172a24);border:1px solid #ffffff22;display:grid;place-items:center;box-shadow:0 14px 40px #0008}
-.shell{max-width:1180px;margin:auto;padding:20px max(4vw,14px) 60px}
+.shell{max-width:1180px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) max(4vw,14px,env(safe-area-inset-right)) calc(60px + env(safe-area-inset-bottom)) max(4vw,14px,env(safe-area-inset-left))}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
 .brand{display:flex;align-items:center;gap:12px}.brand .mark{width:44px;height:44px;margin:0;border-radius:14px}
 .brand b{display:block;font-size:18px;font-weight:800}.brand span{font-size:13px;color:var(--muted)}
@@ -231,7 +237,7 @@ input[type=number]{font:inherit;font-size:16px;width:100%;min-height:44px;border
 .mcard h4{font-size:32px;line-height:1.05;margin:0 0 8px;font-weight:800;text-wrap:balance}
 .mcard p{margin:0 0 22px;color:#cfdcd2;font-size:16px}
 .mcard button{background:var(--gold);color:#2c210a;width:100%}
-.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,160%);z-index:58;background:#172a24;color:#fff;border-radius:14px;padding:12px 16px;display:flex;gap:14px;align-items:center;box-shadow:0 14px 40px #0006;transition:transform .35s cubic-bezier(.2,1.2,.4,1);font-size:15px;max-width:calc(100% - 28px)}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,160%);z-index:58;background:#172a24;color:#fff;border-radius:14px;padding:12px 16px;display:flex;gap:14px;align-items:center;box-shadow:0 14px 40px #0006;transition:transform .35s cubic-bezier(.2,1.2,.4,1);font-size:15px;max-width:calc(100% - 28px)}
 .toast.show{transform:translate(-50%,0)}.toast button{min-height:36px;padding:6px 12px;background:#ffffff1a}
 
 @media(max-width:860px){.perks{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:minmax(0,1fr)}.prize{grid-template-columns:minmax(0,1fr)}.stage{height:340px;order:-1}}

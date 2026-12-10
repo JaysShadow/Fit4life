@@ -17,6 +17,16 @@ A private 30-day fitness challenge app for Sushy, with Jay cheering her on.
 | `android/` | Android wrapper that turns `web/` into an APK. |
 | `supabase/schema.sql` | Database setup for shared sync. |
 
+## On iPhone (Jay)
+
+The APK is Android-only. On iPhone, use the same app as a web app:
+
+1. Repo **Settings → Pages → Build and deployment → Source: GitHub Actions** (one time).
+2. Every push to `main` publishes `web/` to `https://jaysshadow.github.io/fit4life/`.
+3. Open that link in **Safari → Share → Add to Home Screen**. It opens full-screen with its own icon.
+
+Turn on shared sync (below) so the iPhone and her Android phone see the same progress and cheer wall.
+
 ## Turn on shared sync (Sushy ↔ Jay)
 
 1. Create a free project at supabase.com.
