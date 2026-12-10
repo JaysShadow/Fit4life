@@ -1,0 +1,34 @@
+plugins { id "com.android.application" }
+
+def ks = System.getenv("FF_KEYSTORE") ?: (project.findProperty("ffKeystore") ?: "")
+
+android {
+    namespace "com.fitfocus.app"
+    compileSdk 34
+    defaultConfig {
+        applicationId "com.fitfocus.app"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+    signingConfigs {
+        release {
+            if (ks && file(ks).exists()) {
+                storeFile file(ks)
+                storePassword System.getenv("FF_KEYSTORE_PASSWORD") ?: project.findProperty("ffKeystorePassword")
+                keyAlias System.getenv("FF_KEY_ALIAS") ?: (project.findProperty("ffKeyAlias") ?: "fitfocus")
+                keyPassword System.getenv("FF_KEY_PASSWORD") ?: project.findProperty("ffKeyPassword")
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig = ((ks && file(ks).exists()) ? signingConfigs.release : signingConfigs.debug)
+        }
+    }
+    // The app's screens are the web files in /web
+    sourceSets { main { assets.srcDirs = ["../../web"] } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
