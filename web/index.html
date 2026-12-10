@@ -39,6 +39,7 @@ input[type=number]{font:inherit;font-size:16px;width:100%;min-height:44px;border
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
 .brand{display:flex;align-items:center;gap:12px}.brand .mark{width:44px;height:44px;margin:0;border-radius:14px}
 .brand b{display:block;font-size:18px;font-weight:800}.brand span{font-size:13px;color:var(--muted)}
+.bell{padding:8px 11px;display:grid;place-items:center}.bell svg{width:20px;height:20px}.bell.on{background:var(--gold);color:#2c210a;border-color:var(--gold)}
 .sync{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 14px}
 .sync i{width:8px;height:8px;border-radius:50%;background:#c9a24a}.sync.live i{background:#4fbf7c;box-shadow:0 0 0 4px #4fbf7c33}.sync.off i{background:#c96a4a}
 
@@ -257,6 +258,7 @@ input[type=number]{font:inherit;font-size:16px;width:100%;min-height:44px;border
       <div><b>Fit & Focus</b><span>Dec 10 – Jan 8 · 30 days</span></div></div>
     <div style="display:flex;gap:8px;align-items:center">
       <div class="sync" id="sync"><i></i><span>Connecting…</span></div>
+      <button class="ghost bell" id="bellBtn" aria-label="Turn on alerts" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button>
       <button class="ghost" id="whoBtn" aria-label="Switch user">Me</button>
     </div>
   </header>
@@ -546,7 +548,7 @@ function write(i,next,quiet){
   lastUndo={i,prev};
 }
 function askWho(){$('whoModal').classList.add('show')}
-$('whoModal').addEventListener('click',e=>{const b=e.target.closest('[data-who]');if(!b)return;WHO=b.dataset.who;try{localStorage.setItem(WHO_KEY,WHO)}catch(e){}$('whoBtn').textContent=WHO;$('whoModal').classList.remove('show');drawFeed(false)});
+$('whoModal').addEventListener('click',e=>{const b=e.target.closest('[data-who]');if(!b)return;WHO=b.dataset.who;try{localStorage.setItem(WHO_KEY,WHO)}catch(e){}$('whoBtn').textContent=WHO;$('whoModal').classList.remove('show');drawFeed(false);alertsSync()});
 $('whoBtn').onclick=askWho;
 async function codeOk(c){try{return (await api('rpc/ff_check',{method:'POST',body:'{}',code:c}))===true}catch(e){return null}}
 function lockOut(){CODE='';try{localStorage.removeItem(CODE_KEY)}catch(e){}setSync('off','Locked · enter code');askCode()}
@@ -556,8 +558,40 @@ $('codeForm').addEventListener('submit',async e=>{e.preventDefault();const v=$('
   $('pinGo').disabled=true;$('pinErr').textContent='Checking…';const ok=await codeOk(v);$('pinGo').disabled=false;
   if(ok===true){CODE=v;try{localStorage.setItem(CODE_KEY,v)}catch(e){}$('codeModal').classList.remove('show');setSync('','Connecting…');startSync()}
   else{$('pinErr').textContent=ok===null?'No connection. Try again.':'Wrong code';f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');$('pin').value=''}});
+/* ---------- Alerts ---------- */
+const NATIVE=window.FFNative,VAPID=CFG.vapidPublic||'',ALERT_KEY='ff30_alerts';
+const webPush=()=>!NATIVE&&'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&!!VAPID;
+const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+function alertsOnFlag(){if(NATIVE)try{return NATIVE.alertsOn()}catch(e){return false}try{return localStorage.getItem(ALERT_KEY)==='1'&&Notification.permission==='granted'}catch(e){return false}}
+function drawBell(){const b=$('bellBtn');b.hidden=!(REMOTE&&CODE&&WHO&&(NATIVE||webPush()||isIOS));const on=alertsOnFlag();b.classList.toggle('on',on);b.setAttribute('aria-label',on?'Alerts are on':'Turn on alerts');b.title=on?'Alerts are on':'Turn on alerts'}
+function b64u(s){const p='='.repeat((4-s.length%4)%4),r=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(r,c=>c.charCodeAt(0))}
+async function saveSub(sub){const j=sub.toJSON();await api('push_subs?on_conflict=endpoint',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({endpoint:j.endpoint,who:WHO,sub:j,at:Date.now()})})}
+async function webAlertsOn(){
+  const reg=await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;
+  const perm=await Notification.requestPermission();
+  if(perm!=='granted'){toast('Alerts are blocked. Turn them on in Settings → Notifications → Fit & Focus.',true);return}
+  const sub=await reg.pushManager.getSubscription()||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(VAPID)});
+  await saveSub(sub);try{localStorage.setItem(ALERT_KEY,'1')}catch(e){}
+  reg.showNotification('Alerts are on 🔔',{body:WHO==='Jay'?'You\'ll hear when Sushy logs a win.':'You\'ll hear when Jay cheers you on.',icon:'icon-192.png',tag:'test'});
+  toast('Alerts are on',true);
+}
+function nativeAuth(){if(NATIVE&&CODE&&WHO)try{NATIVE.setAuth(JSON.stringify({url:CFG.supabaseUrl,key:CFG.supabaseKey,code:CODE,who:WHO}))}catch(e){}}
+async function alertsSync(){
+  drawBell();if(!REMOTE||!CODE||!WHO)return;
+  if(NATIVE){nativeAuth();return}
+  if(!webPush()||!alertsOnFlag())return;
+  try{const reg=await navigator.serviceWorker.getRegistration();const sub=reg&&await reg.pushManager.getSubscription();if(sub)await saveSub(sub)}catch(e){}
+}
+$('bellBtn').onclick=async()=>{
+  if(NATIVE){nativeAuth();try{NATIVE.enableAlerts()}catch(e){}setTimeout(drawBell,1500);return}
+  if(isIOS&&!standalone){toast('First add this app to your Home Screen (Share → Add to Home Screen), then open it from there.',true);return}
+  if(!webPush()){toast('This browser can\'t show alerts. Update iOS to 16.4 or later.',true);return}
+  $('bellBtn').disabled=true;try{await webAlertsOn()}catch(e){toast('Couldn\'t turn on alerts. Check your connection and try again.',true)}$('bellBtn').disabled=false;drawBell();
+};
+addEventListener('ffnative',drawBell);
 function startSync(){
-  pull();if(started)return;started=true;
+  pull();alertsSync();if(started)return;started=true;
   setInterval(()=>{if(!document.hidden)pull()},8000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});
   addEventListener('online',()=>{flush();pull()});

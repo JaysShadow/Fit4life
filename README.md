@@ -52,3 +52,14 @@ FF_KEYSTORE=/path/fitfocus-release.jks FF_KEYSTORE_PASSWORD=... FF_KEY_PASSWORD=
 ## Credits
 
 iPhone photo: Padgriffin, CC BY 4.0, via Wikimedia Commons.
+
+## Alerts
+
+- iPhone (web app, iOS 16.4+): open the app from the Home Screen, tap the bell, allow notifications.
+  Alerts are sent by the `notify` Supabase Edge Function (`supabase/functions/notify`), which a
+  database trigger (`supabase/alerts.sql`) calls whenever a win, message or reaction is added.
+- Android (APK): the app asks for notification permission after unlocking, then checks for new
+  updates in the background about every 15 minutes (Android may delay this to save battery).
+- Setup: run `supabase/lock.sql`, then deploy `notify` with secrets `VAPID_PUBLIC`, `VAPID_PRIVATE`,
+  `VAPID_SUBJECT`, `HOOK_SECRET` (verify JWT off), then run `alerts.sql` with the same hook secret.
+  Put the VAPID public key in `web/config.js` as `vapidPublic`. Never commit the private key.
