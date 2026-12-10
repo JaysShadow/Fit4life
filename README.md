@@ -21,7 +21,7 @@ A private 30-day fitness challenge app for Sushy, with Jay cheering her on.
 
 The APK is Android-only. On iPhone, use the same app as a web app:
 
-1. Repo **Settings → Pages → Build and deployment → Source: GitHub Actions** (one time).
+1. Pages serves the `gh-pages` branch (Settings → Pages → Deploy from a branch → gh-pages / root).
 2. Every push to `main` publishes `web/` to `https://jaysshadow.github.io/fit4life/`.
 3. Open that link in **Safari → Share → Add to Home Screen**. It opens full-screen with its own icon.
 
