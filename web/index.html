@@ -237,6 +237,11 @@ input[type=number]{font:inherit;font-size:16px;width:100%;min-height:44px;border
 .mcard h4{font-size:32px;line-height:1.05;margin:0 0 8px;font-weight:800;text-wrap:balance}
 .mcard p{margin:0 0 22px;color:#cfdcd2;font-size:16px}
 .mcard button{background:var(--gold);color:#2c210a;width:100%}
+.pin{display:block;width:100%;max-width:220px;margin:0 auto 14px;text-align:center;font:700 34px/1 Outfit,sans-serif;letter-spacing:.5em;padding:14px 0 14px .5em;border-radius:16px;border:1px solid #d9b87966;background:#0e1b17;color:#fff;outline:none}
+.pin:focus{border-color:var(--gold);box-shadow:0 0 0 4px #d9b87933}
+.pinerr{min-height:20px;margin:-4px 0 12px;color:#ffb4a8;font-size:14px}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,160%);z-index:58;background:#172a24;color:#fff;border-radius:14px;padding:12px 16px;display:flex;gap:14px;align-items:center;box-shadow:0 14px 40px #0006;transition:transform .35s cubic-bezier(.2,1.2,.4,1);font-size:15px;max-width:calc(100% - 28px)}
 .toast.show{transform:translate(-50%,0)}.toast button{min-height:36px;padding:6px 12px;background:#ffffff1a}
 
@@ -434,6 +439,16 @@ input[type=number]{font:inherit;font-size:16px;width:100%;min-height:44px;border
     <div class="row" style="justify-content:center"><button type="button" data-who="Sushy" style="flex:1">I'm Sushy</button><button type="button" data-who="Jay" style="flex:1">I'm Jay</button></div>
   </div>
 </div>
+<div class="modal" id="codeModal" role="dialog" aria-modal="true" aria-labelledby="codeT">
+  <form class="mcard" id="codeForm" autocomplete="off">
+    <div class="medal"><svg viewBox="0 0 24 24" fill="none" stroke="#3b2c0d" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+    <h4 id="codeT">Enter your code</h4>
+    <p>Just once on this phone. It keeps your progress private.</p>
+    <input class="pin" id="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" aria-label="4-digit code">
+    <div class="pinerr" id="pinErr"></div>
+    <button type="submit" id="pinGo">Unlock</button>
+  </form>
+</div>
 <div class="toast" id="toast"><span id="tMsg"></span><button id="tUndo" hidden>Undo</button></div>
 <canvas id="fx"></canvas>
 
@@ -475,9 +490,9 @@ function summary(){
 function setSync(cls,txt){$('sync').className='sync '+cls;$('sync').lastElementChild.textContent=txt}
 /* ---------- Storage: this phone + optional shared sync (Supabase) ---------- */
 const CFG=window.FF_CONFIG||{},REMOTE=!!(CFG.supabaseUrl&&CFG.supabaseKey);
-const CACHE='ff30_cache_v1',QUEUE='ff30_queue_v1',WHO_KEY='ff30_who';
-let cache={days:{},feed:{},reacts:{}},queue=[],flushing=false,pulled=false,WHO='';
-try{WHO=localStorage.getItem(WHO_KEY)||''}catch(e){}
+const CACHE='ff30_cache_v1',QUEUE='ff30_queue_v1',WHO_KEY='ff30_who',CODE_KEY='ff30_code';
+let cache={days:{},feed:{},reacts:{}},queue=[],flushing=false,pulled=false,WHO='',CODE='',started=false;
+try{WHO=localStorage.getItem(WHO_KEY)||'';CODE=localStorage.getItem(CODE_KEY)||''}catch(e){}
 function loadCache(){
   try{const c=JSON.parse(localStorage.getItem(CACHE)||'null');if(c)cache={days:c.days||{},feed:c.feed||{},reacts:c.reacts||{}}}catch(e){}
   try{const old=JSON.parse(localStorage.getItem(LOCAL)||'null');if(old&&!Object.keys(cache.days).length)cache.days=old}catch(e){}
@@ -487,26 +502,27 @@ function saveCache(){try{localStorage.setItem(CACHE,JSON.stringify(cache));local
 function put(coll,id,data){cache[coll][id]=data;queue.push({op:'put',coll,id,data});saveCache();flush()}
 function del(coll,id){if(!cache[coll][id])return;delete cache[coll][id];queue.push({op:'del',coll,id});saveCache();flush()}
 async function api(path,opt={}){
-  const r=await fetch(CFG.supabaseUrl.replace(/\/$/,'')+'/rest/v1/'+path,{...opt,headers:{apikey:CFG.supabaseKey,Authorization:'Bearer '+CFG.supabaseKey,'Content-Type':'application/json',...(opt.headers||{})}});
-  if(!r.ok)throw new Error('HTTP '+r.status);return r.status===204||r.status===201?null:r.json().catch(()=>null);
+  const r=await fetch(CFG.supabaseUrl.replace(/\/$/,'')+'/rest/v1/'+path,{...opt,headers:{apikey:CFG.supabaseKey,Authorization:'Bearer '+CFG.supabaseKey,'Content-Type':'application/json','x-ff-code':opt.code??CODE,...(opt.headers||{})}});
+  if(!r.ok){const e=new Error('HTTP '+r.status);e.status=r.status;throw e}return r.status===204||r.status===201?null:r.json().catch(()=>null);
 }
 async function flush(){
-  if(!REMOTE||flushing||!queue.length)return;flushing=true;setSync('','Saving…');
+  if(!REMOTE||!CODE||flushing||!queue.length)return;flushing=true;setSync('','Saving…');
   try{
     while(queue.length){const q=queue[0];
       if(q.op==='put')await api('kv?on_conflict=coll,id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({coll:q.coll,id:q.id,data:q.data,at:Date.now()})});
       else await api(`kv?coll=eq.${encodeURIComponent(q.coll)}&id=eq.${encodeURIComponent(q.id)}`,{method:'DELETE'});
       queue.shift();saveCache()}
     setSync('live','Synced');
-  }catch(e){setSync('off','Offline · will sync')}
+  }catch(e){flushing=false;if(e.status===401||e.status===403){if((await codeOk(CODE))===false)return lockOut()}setSync('off','Offline · will sync')}
   flushing=false;
 }
 async function pull(){
-  if(!REMOTE)return;if(queue.length)await flush();if(queue.length)return;
+  if(!REMOTE||!CODE)return;if(queue.length)await flush();if(queue.length)return;
   try{
     const rows=await api('kv?select=coll,id,data&order=at.asc&limit=10000');
     const n={days:{},feed:{},reacts:{}};for(const r of rows||[])if(n[r.coll]&&r.data)n[r.coll][r.id]=r.data;
     if(queue.length)return;
+    if(!(rows||[]).length&&Object.keys(cache.days).length&&(await codeOk(CODE))===false)return lockOut();
     if(!pulled){let pushed=false;try{pushed=localStorage.getItem('ff30_merged')==='1'}catch(e){}
       if(!pushed){for(const c of ['days','feed','reacts'])for(const id in cache[c])if(!n[c][id]){n[c][id]=cache[c][id];queue.push({op:'put',coll:c,id,data:cache[c][id]})}
         try{localStorage.setItem('ff30_merged','1')}catch(e){}}}
@@ -532,12 +548,25 @@ function write(i,next,quiet){
 function askWho(){$('whoModal').classList.add('show')}
 $('whoModal').addEventListener('click',e=>{const b=e.target.closest('[data-who]');if(!b)return;WHO=b.dataset.who;try{localStorage.setItem(WHO_KEY,WHO)}catch(e){}$('whoBtn').textContent=WHO;$('whoModal').classList.remove('show');drawFeed(false)});
 $('whoBtn').onclick=askWho;
+async function codeOk(c){try{return (await api('rpc/ff_check',{method:'POST',body:'{}',code:c}))===true}catch(e){return null}}
+function lockOut(){CODE='';try{localStorage.removeItem(CODE_KEY)}catch(e){}setSync('off','Locked · enter code');askCode()}
+function askCode(){$('pinErr').textContent='';$('pin').value='';$('codeModal').classList.add('show');setTimeout(()=>$('pin').focus(),80)}
+$('codeForm').addEventListener('submit',async e=>{e.preventDefault();const v=$('pin').value.trim(),f=$('codeForm');
+  if(!/^\d{4}$/.test(v)){$('pinErr').textContent='Enter all 4 digits';return}
+  $('pinGo').disabled=true;$('pinErr').textContent='Checking…';const ok=await codeOk(v);$('pinGo').disabled=false;
+  if(ok===true){CODE=v;try{localStorage.setItem(CODE_KEY,v)}catch(e){}$('codeModal').classList.remove('show');setSync('','Connecting…');startSync()}
+  else{$('pinErr').textContent=ok===null?'No connection. Try again.':'Wrong code';f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');$('pin').value=''}});
+function startSync(){
+  pull();if(started)return;started=true;
+  setInterval(()=>{if(!document.hidden)pull()},8000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});
+  addEventListener('online',()=>{flush();pull()});
+}
 function boot(){
   loadCache();applyCache(null);$('whoBtn').textContent=WHO||'Me';if(!WHO)askWho();
   if(!REMOTE){setSync('off','On this phone only');$('chatNote').textContent='Sharing is off. Add your database details in config.js so Sushy and Jay see each other\'s updates.';return}
-  pull();setInterval(()=>{if(!document.hidden)pull()},8000);
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});
-  addEventListener('online',()=>{flush();pull()});
+  if(!CODE){setSync('off','Locked · enter code');askCode();return}
+  startSync();
 }
 
 /* ---------- Render ---------- */
