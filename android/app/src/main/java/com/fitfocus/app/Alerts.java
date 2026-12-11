@@ -66,7 +66,8 @@ final class Alerts {
         switch (d.optString("kind")) {
             case "steps": return "Finished 10,000 steps 👟";
             case "squats": return "Finished 300 squats 💪";
-            case "gym": return "Finished the gym session 🏋️";
+            case "gym": return d.has("hrs") ? "Logged " + d.optString("hrs") + (d.optDouble("hrs") == 1 ? " hr" : " hrs") + " at the gym 🏋️" : "Went to the gym 🏋️";
+            case "gym50": return "Hit 50 gym hours 🏋️";
             case "day": return "Finished a full day · +₹600 🎉";
             case "hat": return "Hit a hat-trick · +₹100 🔥";
             case "nyk": return "Won the Nykaa voucher 🎁";

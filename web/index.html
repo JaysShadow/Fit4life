@@ -155,6 +155,9 @@ input[type=number]{font:inherit;font-size:16px;width:100%;min-height:44px;border
 .goal.done .bar span{background:linear-gradient(90deg,#c59b4c,#e8cf98)}
 .row{display:flex;gap:8px;flex-wrap:wrap}.row input{flex:1 1 140px}
 .quick{margin-top:8px}.quick button{padding:8px 12px;font-size:14px}
+.hrs{display:flex;align-items:center;gap:10px;margin-top:10px}
+.hrs .hv{flex:1;text-align:center;font-weight:800;font-size:22px}.hrs .hv small{font-size:14px;font-weight:600;color:var(--muted)}
+.hrs button{width:54px;height:48px;padding:0;font-size:24px;line-height:1}
 .toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;background:var(--soft);color:var(--ink);border:1px solid var(--line);text-align:left;margin-top:10px;padding:12px 14px}
 .toggle .sw{width:50px;height:30px;border-radius:99px;background:light-dark(#cdd6cc,#33463c);position:relative;flex:none;transition:.25s}
 .toggle .sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.25s;box-shadow:0 2px 6px #0003}
@@ -268,7 +271,7 @@ input[type=number]{font:inherit;font-size:16px;width:100%;min-height:44px;border
       <div class="kicker" id="kicker">Day 1 of 30</div>
       <h2 id="heroTitle">Stronger every day.</h2>
       <p class="quote" id="quote"></p>
-      <div class="chips"><span class="chip">10,000 steps</span><span class="chip">300 squats</span><span class="chip">Gym Mon–Sat</span><span class="chip">₹600 a day + bonuses</span></div>
+      <div class="chips"><span class="chip">10,000 steps</span><span class="chip">300 squats</span><span class="chip">50 gym hrs for iPhone</span><span class="chip">₹600 a day + bonuses</span></div>
     </div>
     <div class="slider">
       <div class="slides" id="slides" tabindex="0" aria-label="Progress charts, swipe for more">
@@ -281,7 +284,7 @@ input[type=number]{font:inherit;font-size:16px;width:100%;min-height:44px;border
         </svg>
         <div class="ringc"><b id="pct">0%</b><span id="ringLabel">of today's goals</span></div>
       </div>
-      <div class="legend"><span><i style="background:#b9dfc6"></i>Steps</span><span><i style="background:#7fbf95"></i>Squats</span><span><i style="background:#d9b879"></i>Gym</span></div>
+      <div class="legend"><span><i style="background:#b9dfc6"></i>Steps</span><span><i style="background:#7fbf95"></i>Squats</span><span><i style="background:#d9b879"></i>Gym hrs (of 50)</span></div>
         </div>
         <div class="slide" aria-label="Steps chart"><div class="sh"><b>Steps</b><span id="stTot"></span></div><div class="bars st" id="barSt"></div><div class="axis" id="axSt"></div><div class="sfoot" id="ftSt"></div></div>
         <div class="slide" aria-label="Squats chart"><div class="sh"><b>Squats</b><span id="sqTot"></span></div><div class="bars sq" id="barSq"></div><div class="axis" id="axSq"></div><div class="sfoot" id="ftSq"></div></div>
@@ -295,9 +298,9 @@ input[type=number]{font:inherit;font-size:16px;width:100%;min-height:44px;border
     <div>
       <span class="tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="#f5d58f"><path d="M12 2l2.6 6.6L21 9.5l-5 4.4L17.4 21 12 17.3 6.6 21 8 13.9 3 9.5l6.4-.9z"/></svg>Grand prize</span>
       <h2 id="pTitle">Win a new iPhone.</h2>
-      <p>Complete 28 full challenge days, including one unbroken 21-day streak. Then it's yours.</p>
+      <p>Keep a 21-day streak of steps + squats, and put in 50 hours at the gym. Then it's yours.</p>
       <div class="pm g"><div class="l"><span>Longest streak</span><b class="num" id="pGym">0 / 21</b></div><div class="t"><span id="pGymBar"></span></div></div>
-      <div class="pm d"><div class="l"><span>Full challenge days</span><b class="num" id="pDays">0 / 28</b></div><div class="t"><span id="pDaysBar"></span></div></div>
+      <div class="pm d"><div class="l"><span>Gym hours</span><b class="num" id="pDays">0 / 50</b></div><div class="t"><span id="pDaysBar"></span></div></div>
       <div class="pstatus" id="pStatus"></div>
       <p class="credit">Photo: Padgriffin, CC BY 4.0, via Wikimedia Commons</p>
     </div>
@@ -306,7 +309,7 @@ input[type=number]{font:inherit;font-size:16px;width:100%;min-height:44px;border
       <div class="rig" id="rig"><div class="float">
         <div class="shot"><img src="iphone.webp" alt="" width="320" height="678"></div>
         <div class="floor"></div>
-        <div class="wid"><span>Fit &amp; Focus · grand prize</span><b id="phWid">0 / 28 days</b><span id="phWid2">Best streak 0 / 21</span></div>
+        <div class="wid"><span>Fit &amp; Focus · grand prize</span><b id="phWid">0 / 50 hrs</b><span id="phWid2">Gym hours · streak 0 / 21</span></div>
       </div></div>
     </div>
   </section>
@@ -338,7 +341,7 @@ input[type=number]{font:inherit;font-size:16px;width:100%;min-height:44px;border
     <div class="stat"><small>Reward earned</small><b class="num" id="sEarn">₹0</b><em id="sEarnH">Locked until 15 days</em></div>
     <div class="stat"><small>Full days</small><b class="num" id="sFull">0 / 30</b><em id="sNext">Next: 15-day bonus</em></div>
     <div class="stat"><small>Current streak</small><b class="num" id="sStreak">0 days</b><em id="sBest">Best: 0</em></div>
-    <div class="stat"><small>Gym days</small><b class="num" id="sGym">0</b><em id="sSteps">0 steps total</em></div>
+    <div class="stat"><small>Gym hours</small><b class="num" id="sGym">0</b><em id="sSteps">0 steps total</em></div>
   </section>
 
   <section class="panel" id="cheers">
@@ -375,8 +378,8 @@ input[type=number]{font:inherit;font-size:16px;width:100%;min-height:44px;border
           <div class="row quick"><button type="button" class="ghost" data-b="squats:25">+25</button><button type="button" class="ghost" data-b="squats:50">+50</button><button type="button" class="ghost" data-b="squats:100">+100</button><button type="button" class="ghost" data-s="squats:300">Mark 300</button></div>
         </div>
         <div class="goal" id="gGym">
-          <div class="gr"><div class="gn"><span class="gi"><svg viewBox="0 0 24 24"><path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/></svg></span>Gym session</div><span class="badge" id="gymBadge">Not yet</span></div>
-          <button type="button" class="toggle" id="gymBtn" aria-pressed="false"><span>I completed my gym session</span><span class="sw"></span></button>
+          <div class="gr"><div class="gn"><span class="gi"><svg viewBox="0 0 24 24"><path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/></svg></span>Gym hours</div><span class="badge" id="gymBadge">Optional</span></div>
+          <div class="hrs"><button type="button" class="ghost" id="ghMinus" aria-label="Half an hour less">−</button><div class="hv num" aria-live="polite"><span id="ghVal">0</span><small> hrs</small></div><button type="button" class="ghost" id="ghPlus" aria-label="Half an hour more">+</button></div>
           <p class="note" id="gymNote"></p>
         </div>
         <div class="result" id="result" aria-live="polite"></div>
@@ -385,7 +388,7 @@ input[type=number]{font:inherit;font-size:16px;width:100%;min-height:44px;border
       <section class="panel">
         <div class="ph"><div><h3>30-day calendar</h3><p class="sub">Tap a day to log or review it.</p></div><span class="badge" id="calCount">0 / 30</span></div>
         <div class="cal" id="cal"></div>
-        <p class="note">Green with gold = full day · Amber = some progress · Purple dot = gym · Ring = today.</p>
+        <p class="note">Green with gold = full day · Amber = some progress · Purple dot = gym hours · Ring = today.</p>
       </section>
     </div>
 
@@ -408,13 +411,14 @@ input[type=number]{font:inherit;font-size:16px;width:100%;min-height:44px;border
       <section class="panel">
         <h3>The rules</h3>
         <ul class="rules">
-          <li>A full day: 10K steps + 300 squats + gym (Mon–Sat). Sundays: steps + squats.</li>
+          <li>A full day: 10K steps + 300 squats, every day. Gym is not needed for a full day.</li>
+          <li>Gym is counted in hours (in steps of 0.5 hr).</li>
           <li>₹600 for every full day.</li>
           <li>Minimum 15 full days to be eligible. Below 15, nothing is paid.</li>
           <li>Bonuses at 15, 20, 25 and 30 full days.</li>
           <li>Hat-trick: +₹100 for every 3 full days in a row (day 3, 6, 9… of a streak).</li>
           <li>Rewards are banked daily, but paid only if you reach 15 full days.</li>
-          <li>iPhone: 28 full days, including one unbroken 21-day streak.</li>
+          <li>iPhone: one unbroken 21-day streak of full days (steps + squats), plus 50 gym hours in the month.</li>
           <li>Nykaa ₹5,000 voucher: 5,00,000+ steps in the month.</li>
           <li>la Vie en Rose $200 gift: 11,000+ squats in the month.</li>
         </ul>
@@ -458,7 +462,7 @@ input[type=number]{font:inherit;font-size:16px;width:100%;min-height:44px;border
 <script>
 {
 const LOCAL='ff30_local_v3';
-const START=new Date(2026,11,10),DAYS=30,DAILY=600,MIN=15,PH_STREAK=21,PH_DAYS=28,HAT=100,NYK_STEPS=500000,LVR_SQUATS=11000;
+const START=new Date(2026,11,10),DAYS=30,DAILY=600,MIN=15,PH_STREAK=21,GYM_HRS=50,HAT=100,NYK_STEPS=500000,LVR_SQUATS=11000;
 const TIERS=[[15,2000,'Eligibility bonus','Unlocks all daily pay','flower'],[20,2500,'20-day bonus','Two-thirds there','firework'],[25,3500,'25-day bonus','Elite consistency','firework'],[30,4000,'Perfect 30 bonus','Every single day','trophy']];
 const QUOTES=["Show up. That's the win.","Small steps. Big change.","Promise kept, day by day.","Strong is built, not born.","Done beats perfect.","Your future self is watching.","One more rep. One more day.","Discipline is self-love.","Sweat now, shine later.","Keep the streak alive.","Progress, not perfection.","Halfway is still forward.","You're harder to stop now.","Consistency compounds.","Tired? Do it anyway.","Proud is earned. Earn it.","Today counts.","Move like you mean it.","Stronger than your excuses.","Little by little, a lot.","Make yourself proud.","The habit is the reward.","Finish what you started.","Strong body, calm mind.","You've got this.","Every step is a vote for you.","Almost there. Don't slow down.","Last week, best week.","Two days. Full send.","You did it. Legend."];
 const ICONS={
@@ -473,21 +477,22 @@ const $=id=>document.getElementById(id);
 const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const dateAt=i=>{const d=new Date(START);d.setDate(START.getDate()+i);return d};
 const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-const gymDay=d=>d.getDay()!==0;
+const gh=r=>r.gh!=null?+r.gh||0:(r.gym?1:0);
+const hrs=n=>String(Math.round(n*2)/2),hrsU=n=>hrs(n)+(Math.round(n*2)/2===1?' hr':' hrs');
 const inr=n=>'₹'+n.toLocaleString('en-IN');
 const todayIdx=()=>{const t=new Date();return Math.floor((new Date(t.getFullYear(),t.getMonth(),t.getDate())-START)/864e5)};
 let recs={},sel=Math.max(0,Math.min(DAYS-1,todayIdx())),lastUndo=null;
 
 
 /* ---------- Data + incentive math ---------- */
-const rec=i=>recs[key(dateAt(i))]||{steps:0,squats:0,gym:false};
-const qualifies=i=>{const r=rec(i);return r.steps>=10000&&r.squats>=300&&(!gymDay(dateAt(i))||r.gym)};
+const rec=i=>recs[key(dateAt(i))]||{steps:0,squats:0,gh:0};
+const qualifies=i=>{const r=rec(i);return r.steps>=10000&&r.squats>=300};
 function summary(){
   let full=0,gym=0,steps=0,squats=0;
-  for(let i=0;i<DAYS;i++){const r=rec(i);if(qualifies(i))full++;if(r.gym)gym++;steps+=r.steps;squats+=r.squats}
+  for(let i=0;i<DAYS;i++){const r=rec(i);if(qualifies(i))full++;gym+=gh(r);steps+=r.steps;squats+=r.squats}
   const daily=full*DAILY,bonus=TIERS.filter(t=>full>=t[0]).reduce((s,t)=>s+t[1],0);
   let run=0,best=0,hat=0;for(let i=0;i<DAYS;i++){if(qualifies(i)){run++;best=Math.max(best,run);if(run%3===0)hat++}else run=0}
-  return{full,gym,steps,squats,daily,bonus,hat,best,accrued:daily+bonus+hat*HAT,eligible:full>=MIN,phone:best>=PH_STREAK&&full>=PH_DAYS,nyk:steps>=NYK_STEPS,lvr:squats>=LVR_SQUATS};
+  return{full,gym,steps,squats,daily,bonus,hat,best,accrued:daily+bonus+hat*HAT,eligible:full>=MIN,phone:best>=PH_STREAK&&gym>=GYM_HRS,gym50:gym>=GYM_HRS,nyk:steps>=NYK_STEPS,lvr:squats>=LVR_SQUATS};
 }
 function setSync(cls,txt){$('sync').className='sync '+cls;$('sync').lastElementChild.textContent=txt}
 /* ---------- Storage: this phone + optional shared sync (Supabase) ---------- */
@@ -539,7 +544,7 @@ function applyCache(prevFeed){
 }
 function write(i,next,quiet){
   const k=key(dateAt(i)),prev={...rec(i)},wasQ=qualifies(i),before=summary();
-  const v={steps:Math.max(0,Math.round(+next.steps||0)),squats:Math.max(0,Math.round(+next.squats||0)),gym:!!next.gym,at:Date.now()};
+  const v={steps:Math.max(0,Math.round(+next.steps||0)),squats:Math.max(0,Math.round(+next.squats||0)),gh:Math.max(0,Math.min(16,Math.round(gh(next)*2)/2)),at:Date.now()};v.gym=v.gh>0;
   recs[k]=v;const after=summary();
   put('days',k,v);
   logEvents(k,before,after,wasQ,qualifies(i),prev,v);
@@ -567,10 +572,12 @@ function alertsOnFlag(){if(NATIVE)try{return NATIVE.alertsOn()}catch(e){return f
 function drawBell(){const b=$('bellBtn');b.hidden=!(REMOTE&&CODE&&WHO&&(NATIVE||webPush()||isIOS));const on=alertsOnFlag();b.classList.toggle('on',on);b.setAttribute('aria-label',on?'Alerts are on':'Turn on alerts');b.title=on?'Alerts are on':'Turn on alerts'}
 function b64u(s){const p='='.repeat((4-s.length%4)%4),r=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(r,c=>c.charCodeAt(0))}
 async function saveSub(sub){const j=sub.toJSON();await api('push_subs?on_conflict=endpoint',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({endpoint:j.endpoint,who:WHO,sub:j,at:Date.now()})})}
+let swReg=null;
+if(webPush())navigator.serviceWorker.register('sw.js').then(r=>{swReg=r}).catch(()=>{});
 async function webAlertsOn(){
-  const reg=await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;
-  const perm=await Notification.requestPermission();
-  if(perm!=='granted'){toast('Alerts are blocked. Turn them on in Settings → Notifications → Fit & Focus.',true);return}
+  if(Notification.permission==='denied'){toast('Alerts are blocked. Turn them on in Settings → Notifications → Fit & Focus.',true);return}
+  const reg=swReg||await navigator.serviceWorker.getRegistration()||await navigator.serviceWorker.register('sw.js');
+  // iPhone only shows the permission prompt straight from a tap, so subscribe first, with nothing awaited before it when possible
   const sub=await reg.pushManager.getSubscription()||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(VAPID)});
   await saveSub(sub);try{localStorage.setItem(ALERT_KEY,'1')}catch(e){}
   reg.showNotification('Alerts are on 🔔',{body:WHO==='Jay'?'You\'ll hear when Sushy logs a win.':'You\'ll hear when Jay cheers you on.',icon:'icon-192.png',tag:'test'});
@@ -587,7 +594,7 @@ $('bellBtn').onclick=async()=>{
   if(NATIVE){nativeAuth();try{NATIVE.enableAlerts()}catch(e){}setTimeout(drawBell,1500);return}
   if(isIOS&&!standalone){toast('First add this app to your Home Screen (Share → Add to Home Screen), then open it from there.',true);return}
   if(!webPush()){toast('This browser can\'t show alerts. Update iOS to 16.4 or later.',true);return}
-  $('bellBtn').disabled=true;try{await webAlertsOn()}catch(e){toast('Couldn\'t turn on alerts. Check your connection and try again.',true)}$('bellBtn').disabled=false;drawBell();
+  $('bellBtn').disabled=true;try{await webAlertsOn()}catch(e){toast(Notification.permission==='denied'?'Alerts are blocked. Turn them on in Settings → Notifications → Fit & Focus.':'Couldn\'t turn on alerts ('+(e&&e.name||'error')+'). Tap the bell again.',true)}$('bellBtn').disabled=false;drawBell();
 };
 addEventListener('ffnative',drawBell);
 function startSync(){
@@ -607,14 +614,14 @@ function boot(){
 const C=[2*Math.PI*91,2*Math.PI*76,2*Math.PI*61];
 function ring(id,c,f){const e=$(id);e.style.strokeDasharray=c;e.style.strokeDashoffset=c*(1-Math.min(1,f))}
 function render(){
-  const d=dateAt(sel),r=rec(sel),gd=gymDay(d),q=qualifies(sel),t=todayIdx(),S=summary();
+  const d=dateAt(sel),r=rec(sel),g=gh(r),q=qualifies(sel),t=todayIdx(),S=summary();
   const sOK=r.steps>=10000,qOK=r.squats>=300;
   $('kicker').textContent=sel===t?`Today · Day ${sel+1} of 30`:`Day ${sel+1} of 30`;
   $('heroTitle').textContent=q?'Promise kept.':sel===t?'Stronger every day.':sel<t?'Look back. Keep going.':'Coming up.';
   $('quote').textContent='“'+QUOTES[sel]+'”';
-  const fs=Math.min(1,r.steps/1e4),fq=Math.min(1,r.squats/300),fg=gd?(r.gym?1:0):1;
+  const fs=Math.min(1,r.steps/1e4),fq=Math.min(1,r.squats/300),fg=Math.min(1,S.gym/GYM_HRS);
   ring('r1',C[0],fs);ring('r2',C[1],fq);ring('r3',C[2],fg);
-  $('pct').textContent=Math.round((fs+fq+fg)/3*100)+'%';
+  $('pct').textContent=Math.round((fs+fq)/2*100)+'%';
   $('ringLabel').textContent=sel===t?"of today's goals":"of this day's goals";
   $('selDate').textContent=d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
   $('prev').disabled=sel===0;$('next').disabled=sel===DAYS-1;
@@ -622,11 +629,11 @@ function render(){
   $('vSquats').textContent=r.squats;$('bSquats').style.width=fq*100+'%';$('gSquats').classList.toggle('done',qOK);
   if(document.activeElement!==$('iSteps'))$('iSteps').value=r.steps||'';
   if(document.activeElement!==$('iSquats'))$('iSquats').value=r.squats||'';
-  $('gymBtn').setAttribute('aria-pressed',!!r.gym);$('gGym').classList.toggle('done',!!r.gym);
-  $('gymBadge').textContent=r.gym?'Done':gd?'Not yet':'Optional';
-  $('gymNote').textContent=gd?'Required Monday to Saturday for a full day.':'Sunday is recovery: gym optional.';
-  $('dayBadge').textContent=q?'+₹600 full day':(sOK||qOK||r.gym)?'In progress':'Not started';$('dayBadge').className='badge'+(q?' win':'');
-  const left=[!sOK&&`${(10000-r.steps).toLocaleString('en-IN')} steps`,!qOK&&`${300-r.squats} squats`,gd&&!r.gym&&'gym'].filter(Boolean);
+  $('ghVal').textContent=hrs(g);$('ghMinus').disabled=g<=0;$('gGym').classList.toggle('done',g>0);
+  $('gymBadge').textContent=g>0?`${hrsU(g)} logged`:'Optional';
+  $('gymNote').textContent=S.gym50?`50 gym hours done. ${hrs(S.gym)} hrs this month.`:`${hrs(S.gym)} of ${GYM_HRS} hrs this month · counts toward the iPhone, not the daily goal.`;
+  $('dayBadge').textContent=q?'+₹600 full day':(sOK||qOK||g>0)?'In progress':'Not started';$('dayBadge').className='badge'+(q?' win':'');
+  const left=[!sOK&&`${(10000-r.steps).toLocaleString('en-IN')} steps`,!qOK&&`${300-r.squats} squats`].filter(Boolean);
   $('result').textContent=q?(S.eligible?'Full day. ₹600 added.':`Full day. ₹600 banked · paid once you hit ${MIN} full days.`):'For a full day: '+left.join(' · ')+' to go.';
 
   // stats
@@ -637,7 +644,7 @@ function render(){
   $('sEarnH').textContent=S.eligible?'Eligible · will be paid':`Paid only after ${MIN} full days`;
   $('sFull').textContent=S.full+' / 30';$('sNext').textContent=nextT?`${nextT[0]-S.full} to ${nextT[0]}-day bonus`:'All bonuses earned';
   $('sStreak').textContent=cur+(cur===1?' day':' days');$('sBest').textContent='Best: '+best;
-  $('sGym').textContent=S.gym+(S.gym===1?' day':' days');$('sSteps').textContent=S.steps.toLocaleString('en-IN')+' steps total';
+  $('sGym').textContent=hrsU(S.gym);$('sSteps').textContent=S.steps.toLocaleString('en-IN')+' steps total';
 
   // reward card
   $('rTotal').textContent=inr(S.accrued);
@@ -655,13 +662,13 @@ function render(){
 
   // prize
   $('pGym').textContent=`${Math.min(S.best,PH_STREAK)} / ${PH_STREAK}`;$('pGymBar').style.width=Math.min(1,S.best/PH_STREAK)*100+'%';
-  $('pDays').textContent=`${Math.min(S.full,PH_DAYS)} / ${PH_DAYS}`;$('pDaysBar').style.width=Math.min(1,S.full/PH_DAYS)*100+'%';
+  $('pDays').textContent=`${hrs(Math.min(S.gym,GYM_HRS))} / ${GYM_HRS}`;$('pDaysBar').style.width=Math.min(1,S.gym/GYM_HRS)*100+'%';
   $('prize').classList.toggle('won',S.phone);$('pTitle').textContent=S.phone?'The iPhone is yours.':'Win a new iPhone.';
-  const dNeed=Math.max(0,PH_DAYS-S.full),sNeed=Math.max(0,PH_STREAK-S.best),T=Math.max(0,t);
-  let open=0,runBefore=0;for(let i=T;i<DAYS;i++)if(!qualifies(i))open++;for(let i=T-1;i>=0&&qualifies(i);i--)runBefore++;
-  const reach=dNeed<=open&&Math.max(S.best,runBefore+(DAYS-T))>=PH_STREAK;
-  $('pStatus').textContent=S.phone?'Unlocked. Time to go shopping.':`${dNeed} full days to go · longest streak needs ${sNeed} more.`+(reach?'':' Out of reach this round.');
-  $('phWid').textContent=`${Math.min(S.full,PH_DAYS)} / ${PH_DAYS} days`;$('phWid2').textContent=`Best streak ${S.best} / ${PH_STREAK}`;
+  const hNeed=Math.max(0,GYM_HRS-S.gym),sNeed=Math.max(0,PH_STREAK-S.best),T=Math.max(0,t);
+  let runBefore=0;for(let i=T-1;i>=0&&qualifies(i);i--)runBefore++;
+  const reach=Math.max(S.best,runBefore+(DAYS-T))>=PH_STREAK;
+  $('pStatus').textContent=S.phone?'Unlocked. Time to go shopping.':[sNeed?`Streak needs ${sNeed} more day${sNeed===1?'':'s'}`:'21-day streak done',hNeed?`${hrsU(hNeed)} of gym to go`:'50 gym hrs done'].join(' · ')+(reach?'':' · Streak out of reach this round.');
+  $('phWid').textContent=`${hrs(Math.min(S.gym,GYM_HRS))} / ${GYM_HRS} hrs`;$('phWid2').textContent=`Gym hours · streak ${S.best} / ${PH_STREAK}`;
 
   // perks
   $('nBar').style.width=Math.min(1,S.steps/NYK_STEPS)*100+'%';$('nTxt').textContent=`${S.steps.toLocaleString('en-IN')} / 5,00,000 steps`;
@@ -675,8 +682,8 @@ function render(){
   // calendar
   let h=['M','T','W','T','F','S','S'].map(x=>`<div class="wd">${x}</div>`).join('');
   for(let j=0;j<(START.getDay()+6)%7;j++)h+='<div></div>';
-  for(let i=0;i<DAYS;i++){const x=rec(i),dd=dateAt(i),win=qualifies(i),part=x.steps>0||x.squats>0||x.gym;
-    h+=`<button type="button" class="day ${win?'win':part?'part':''} ${x.gym?'gym':''} ${i===sel?'sel':''} ${i===t?'today':''} ${i>t?'fut':''}" data-i="${i}" aria-label="${dd.toDateString()}${win?', full day':''}"><span>${dd.getDate()}</span><small>${win?'₹600':part?'•':gymDay(dd)?'':'Rest'}</small></button>`}
+  for(let i=0;i<DAYS;i++){const x=rec(i),dd=dateAt(i),win=qualifies(i),part=x.steps>0||x.squats>0||gh(x)>0;
+    h+=`<button type="button" class="day ${win?'win':part?'part':''} ${gh(x)>0?'gym':''} ${i===sel?'sel':''} ${i===t?'today':''} ${i>t?'fut':''}" data-i="${i}" aria-label="${dd.toDateString()}${win?', full day':''}"><span>${dd.getDate()}</span><small>${win?'₹600':part?'•':''}</small></button>`}
   $('cal').innerHTML=h;$('calCount').textContent=S.full+' / 30';
   const at=r.at?new Date(r.at):null;$('lastUpd').textContent=at?'This day last updated '+at.toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'Shared progress, saved live.';
 }
@@ -695,12 +702,12 @@ function charts(S,t){
   bars($('barSq'),$('axSq'),$('ftSq'),'squats',300,t,'squats');
   $('stTot').textContent=S.steps.toLocaleString('en-IN')+' this month';
   $('sqTot').textContent=S.squats.toLocaleString('en-IN')+' this month';
-  $('gyTot').textContent=`${S.gym} of 30 days`;
+  $('gyTot').textContent=`${hrs(S.gym)} / ${GYM_HRS} hrs`;
   let h=['M','T','W','T','F','S','S'].map(x=>`<div class="wdh">${x}</div>`).join('');
   for(let j=0;j<(START.getDay()+6)%7;j++)h+='<div></div>';
-  for(let i=0;i<DAYS;i++){const on=rec(i).gym,d=dateAt(i);h+=`<div class="pc ${on?'on':''} ${gymDay(d)?'':'sun'} ${i>t?'fut':''} ${i===t?'today':''}" style="animation-delay:${i*15}ms" title="${d.toDateString()}: ${on?'gym done':'no gym'}">${on?CHECK:d.getDate()}</div>`}
+  for(let i=0;i<DAYS;i++){const v=gh(rec(i)),on=v>0,d=dateAt(i);h+=`<div class="pc ${on?'on':''} ${i>t?'fut':''} ${i===t?'today':''}" style="animation-delay:${i*15}ms" title="${d.toDateString()}: ${on?hrsU(v)+' gym':'no gym'}">${on?hrs(v)+'h':d.getDate()}</div>`}
   $('punch').innerHTML=h;
-  $('ftGy').innerHTML=`<span><b>${S.gym}</b> gym sessions this month</span>`;
+  $('ftGy').innerHTML=S.gym50?`<span><b>${hrs(S.gym)} hrs</b> · 50-hour goal done</span>`:`<span><b>${hrs(S.gym)} hrs</b> this month · ${hrs(GYM_HRS-S.gym)} to go for the iPhone</span>`;
 }
 // slider
 const SL=$('slides'),NS=4;let slideIdx=0,auto=null;
@@ -722,7 +729,8 @@ $('prev').onclick=()=>{if(sel>0){sel--;render()}};$('next').onclick=()=>{if(sel<
 $('fSteps').onsubmit=e=>{e.preventDefault();write(sel,{...rec(sel),steps:$('iSteps').value});$('iSteps').blur();toast('Steps saved')};
 $('fSquats').onsubmit=e=>{e.preventDefault();write(sel,{...rec(sel),squats:$('iSquats').value});$('iSquats').blur();toast('Squats saved')};
 document.querySelectorAll('[data-b],[data-s]').forEach(b=>b.onclick=()=>{const [k,v]=(b.dataset.b||b.dataset.s).split(':');const r=rec(sel);write(sel,{...r,[k]:b.dataset.b?r[k]+(+v):+v});toast(b.dataset.b?`+${(+v).toLocaleString('en-IN')} ${k}`:`${k[0].toUpperCase()+k.slice(1)} marked complete`)});
-$('gymBtn').onclick=()=>{const r=rec(sel);write(sel,{...r,gym:!r.gym});toast(r.gym?'Gym unchecked':'Gym session logged')};
+function setGym(d){const r=rec(sel),n=Math.max(0,gh(r)+d);write(sel,{...r,gh:n});toast(n>0?`${hrsU(n)} of gym logged`:'Gym cleared')}
+$('ghPlus').onclick=()=>setGym(.5);$('ghMinus').onclick=()=>setGym(-.5);
 $('tUndo').onclick=()=>{if(!lastUndo)return;const u=lastUndo;write(u.i,u.prev,true);lastUndo=null;toast('Undone',true)};
 $('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify({start:key(START),records:recs},null,1));toast('Backup copied',true)}catch(e){toast('Copy not allowed here',true)}};
 let tt;function toast(m,noUndo){$('tMsg').textContent=m;$('tUndo').hidden=!!noUndo;$('toast').classList.add('show');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('show'),3200)}
@@ -735,14 +743,15 @@ stage.addEventListener('pointerleave',()=>$('rig').style.transform='');
 let feed={},rxs={},replyTo=null,unread=0;
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const RX=[['heart','❤️'],['clap','👏'],['fire','🔥']];
-const EVK={steps:['small','Sushy finished 10,000 steps','balloon'],squats:['small','Sushy finished 300 squats','firework'],gym:['small','Sushy finished her gym session','trophy'],
+const EVK={steps:['small','Sushy finished 10,000 steps','balloon'],squats:['small','Sushy finished 300 squats','firework'],gym:['small','Sushy went to the gym','trophy'],gym50:['big','Sushy finished 50 gym hours','trophy'],
  day:['big','Sushy finished a full day · +₹600','balloon'],hat:['big','Sushy hit a hat-trick · +₹100','firework'],nyk:['big','Sushy finished 5 lakh steps · Nykaa voucher won','gift'],lvr:['big','Sushy finished 11,000 squats · la Vie en Rose gift won','rose'],phone:['big','Sushy finished the iPhone challenge!','phone']};
 function dayLabel(k){const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})}
 function post(id,doc){put('feed',id,{...doc,at:Date.now(),by:WHO||'Sushy'})}
 function drop(id){del('feed',id)}
 function logEvents(k,b,a,wasQ,isQ,p,n){
   const pair=(kind,was,now)=>{if(!was&&now)post(`${k}_${kind}`,{type:'event',kind,day:k});else if(was&&!now)drop(`${k}_${kind}`)};
-  pair('steps',p.steps>=1e4,n.steps>=1e4);pair('squats',p.squats>=300,n.squats>=300);pair('gym',!!p.gym,!!n.gym);pair('day',wasQ,isQ);
+  pair('steps',p.steps>=1e4,n.steps>=1e4);pair('squats',p.squats>=300,n.squats>=300);if(gh(n)>0&&gh(n)!==gh(p))post(`${k}_gym`,{type:'event',kind:'gym',day:k,hrs:gh(n)});else if(gh(p)>0&&!gh(n))drop(`${k}_gym`);
+  if(!b.gym50&&a.gym50)post('gym50',{type:'event',kind:'gym50'});else if(b.gym50&&!a.gym50)drop('gym50');pair('day',wasQ,isQ);
   if(a.hat>b.hat)post(`${k}_hat`,{type:'event',kind:'hat',day:k});else if(a.hat<b.hat)drop(`${k}_hat`);
   TIERS.forEach(([t,amt])=>{if(b.full<t&&a.full>=t)post('tier'+t,{type:'event',kind:'tier',n:t,amt});else if(b.full>=t&&a.full<t)drop('tier'+t)});
   if(!b.nyk&&a.nyk)post('nyk',{type:'event',kind:'nyk'});if(!b.lvr&&a.lvr)post('lvr',{type:'event',kind:'lvr'});if(!b.phone&&a.phone)post('phone',{type:'event',kind:'phone'});
@@ -763,7 +772,7 @@ function drawFeed(scroll){
       <div class="rx">${RX.map(([k,em])=>{const who=r[k]||[];return `<button type="button" data-rx="${esc(id)}" data-e="${k}" aria-pressed="${who.includes(WHO)}">${em}${who.length?' '+who.length:''}</button>`}).join('')}<button type="button" class="cheer" data-reply="${esc(id)}">Cheer</button></div></div></div>`}).join('');
   if(scroll&&(near||!drawFeed.done||drawFeed.mine)){drawFeed.mine=false;$('feed').scrollTop=$('feed').scrollHeight}drawFeed.done=true;
 }
-function evText(x){if(x.kind==='tier')return `Sushy finished ${x.n} full days · +${inr(+x.amt||0)} bonus`;return (EVK[x.kind]||['','Sushy finished this'])[1]}
+function evText(x){if(x.kind==='gym'&&x.hrs)return `Sushy logged ${hrsU(+x.hrs)} at the gym`;if(x.kind==='tier')return `Sushy finished ${x.n} full days · +${inr(+x.amt||0)} bonus`;return (EVK[x.kind]||['','Sushy finished this'])[1]}
 $('feed').addEventListener('click',e=>{
   const r=e.target.closest('[data-rx]');
   if(r){if(!WHO){askWho();return}const id=`${r.dataset.rx}__${WHO}__${r.dataset.e}`;if(r.getAttribute('aria-pressed')==='true')del('reacts',id);else{put('reacts',id,{item:r.dataset.rx,e:r.dataset.e,by:WHO,at:Date.now()});confetti(40)}rxs=agg(cache.reacts);drawFeed(false);return}
@@ -784,13 +793,14 @@ $('quick').addEventListener('click',e=>{const b=e.target.closest('button');if(b)
 /* ---------- Celebrations: one style per achievement ---------- */
 function react(b,a,wasQ,isQ,p,n){
   const crossed=TIERS.filter(x=>b.full<x[0]&&a.full>=x[0]).pop();
-  if(!b.phone&&a.phone)return show('phone',{dark:true,amt:'Grand prize',title:'You won the iPhone!',text:`${a.full} full days with a ${a.best}-day streak. Absolutely unreal.`},()=>{fireworks(14,true);setTimeout(()=>balloons(18),900);petals(70)});
+  if(!b.phone&&a.phone)return show('phone',{dark:true,amt:'Grand prize',title:'You won the iPhone!',text:`A ${a.best}-day streak and ${hrs(a.gym)} gym hours. Absolutely unreal.`},()=>{fireworks(14,true);setTimeout(()=>balloons(18),900);petals(70)});
   if(crossed){const [n2,amt,name]=crossed;
     if(n2===15)return show('flower',{amt:'+'+inr(amt),title:"You're eligible!",text:`15 full days. Every ₹600 is now unlocked. Total ${inr(a.accrued)}.`},()=>petals(140));
     if(n2===20)return show('firework',{amt:'+'+inr(amt),title:'20 days. Unstoppable.',text:`${name} earned. Total ${inr(a.accrued)}.`},()=>fireworks(8));
     if(n2===25)return show('firework',{amt:'+'+inr(amt),title:'25 days. Elite.',text:`${name} earned. Total ${inr(a.accrued)}.`},()=>{fireworks(10);petals(80)});
     return show('trophy',{amt:'+'+inr(amt),title:'Perfect 30!',text:`Every single day. Total ${inr(a.accrued)}. Legend.`},()=>{fireworks(16);balloons(20);confetti(300,true)});
   }
+  if(!b.gym50&&a.gym50)return show('trophy',{amt:'50 gym hours',title:'50 hours at the gym!',text:`Gym goal for the iPhone done. Now keep that streak going.`},()=>{fireworks(6);confetti(160,true)});
   if(!b.nyk&&a.nyk)return show('gift',{amt:'Nykaa ₹5,000 voucher',title:'5 lakh steps!',text:`${a.steps.toLocaleString('en-IN')} steps this month. Treat yourself.`},()=>{petals(120,['#fc2779','#ff8ab8','#ffd3e5','#ffffff','#ffb3d1']);confetti(160,true)});
   if(!b.lvr&&a.lvr)return show('rose',{amt:'la Vie en Rose $200 gift',title:'11,000 squats!',text:`${a.squats.toLocaleString('en-IN')} squats this month. Strong and gorgeous.`},()=>{petals(140,['#a8384f','#d9536f','#f4c9cf','#7a1c30','#e7b07a'],true);balloons(10)});
   const ht=a.hat>b.hat;
@@ -798,7 +808,7 @@ function react(b,a,wasQ,isQ,p,n){
   if(ht){fireworks(3);toast('Hat-trick! +₹100')}
   if(p.steps<1e4&&n.steps>=1e4){confetti(90);setTimeout(()=>toast('10K steps done!'),50)}
   else if(p.squats<300&&n.squats>=300){confetti(90);setTimeout(()=>toast('300 squats done!'),50)}
-  else if(!p.gym&&n.gym){confetti(70);setTimeout(()=>toast('Gym session done!'),50)}
+  else if(gh(n)>gh(p)){confetti(50)}
 }
 function show(icon,o,fx){
   $('mIcon').innerHTML=ICONS[icon];$('mcard').classList.toggle('dark',!!o.dark);

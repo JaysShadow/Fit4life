@@ -58,6 +58,7 @@ iPhone photo: Padgriffin, CC BY 4.0, via Wikimedia Commons.
 - iPhone (web app, iOS 16.4+): open the app from the Home Screen, tap the bell, allow notifications.
   Alerts are sent by the `notify` Supabase Edge Function (`supabase/functions/notify`), which a
   database trigger (`supabase/alerts.sql`) calls whenever a win, message or reaction is added.
+- Rules: full day = 10K steps + 300 squats; gym is logged in 0.5-hour steps; iPhone = 21-day streak + 50 gym hours.
 - Android (APK): the app asks for notification permission after unlocking, then checks for new
   updates in the background about every 15 minutes (Android may delay this to save battery).
 - Setup: run `supabase/lock.sql`, then deploy `notify` with secrets `VAPID_PUBLIC`, `VAPID_PRIVATE`,

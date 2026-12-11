@@ -6,7 +6,7 @@ const env = (k: string) => Deno.env.get(k) ?? "";
 webpush.setVapidDetails(env("VAPID_SUBJECT") || "mailto:fit4life@example.com", env("VAPID_PUBLIC"), env("VAPID_PRIVATE"));
 
 const EV: Record<string, string> = {
-  steps: "Finished 10,000 steps 👟", squats: "Finished 300 squats 💪", gym: "Finished the gym session 🏋️",
+  steps: "Finished 10,000 steps 👟", squats: "Finished 300 squats 💪", gym: "Went to the gym 🏋️", gym50: "Hit 50 gym hours 🏋️",
   day: "Finished a full day · +₹600 🎉", hat: "Hit a hat-trick · +₹100 🔥", nyk: "Won the Nykaa voucher 🎁",
   lvr: "Won the la Vie en Rose gift 🌹", phone: "Won the iPhone challenge 📱",
 };
@@ -15,6 +15,7 @@ const RX: Record<string, string> = { heart: "❤️", clap: "👏", fire: "🔥"
 function message(coll: string, d: any): string {
   if (coll === "reacts") return `${RX[d.e] ?? "❤️"} Reacted to your update`;
   if (d.type === "msg") return (d.reply ? "↩ " : "") + String(d.text ?? "").slice(0, 140);
+  if (d.kind === "gym" && d.hrs) return `Logged ${d.hrs} ${Number(d.hrs) === 1 ? "hr" : "hrs"} at the gym 🏋️`;
   if (d.kind === "tier") return `Reached ${d.n} full days · ₹${Number(d.amt).toLocaleString("en-IN")} bonus 🏆`;
   return EV[d.kind] ?? "New update on the cheer wall";
 }
