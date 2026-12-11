@@ -18,6 +18,8 @@ jobs:
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           touch .nojekyll
+          # stamp the version so open apps reload themselves when a new one is published
+          sed -i "s/__APP_V__/${GITHUB_SHA::7}/" index.html version.json
           # keep the Android download that lives only on gh-pages
           curl -fsSL -o FitAndFocus.apk "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/gh-pages/FitAndFocus.apk" || rm -f FitAndFocus.apk
           git add -A

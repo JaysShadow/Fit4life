@@ -563,6 +563,14 @@ $('codeForm').addEventListener('submit',async e=>{e.preventDefault();const v=$('
   $('pinGo').disabled=true;$('pinErr').textContent='Checking…';const ok=await codeOk(v);$('pinGo').disabled=false;
   if(ok===true){CODE=v;try{localStorage.setItem(CODE_KEY,v)}catch(e){}$('codeModal').classList.remove('show');setSync('','Connecting…');startSync()}
   else{$('pinErr').textContent=ok===null?'No connection. Try again.':'Wrong code';f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');$('pin').value=''}});
+/* ---------- Auto-update (web only) ---------- */
+const APP_V='__APP_V__';
+async function checkUpdate(){
+  if(location.protocol!=='https:'||APP_V.startsWith('__'))return;
+  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const {v}=await r.json();
+    if(v&&v!==APP_V&&sessionStorage.getItem('ff30_upd')!==v){sessionStorage.setItem('ff30_upd',v);location.replace(location.pathname+'?v='+v)}}catch(e){}
+}
+checkUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
 /* ---------- Alerts ---------- */
 const NATIVE=window.FFNative,VAPID=CFG.vapidPublic||'',ALERT_KEY='ff30_alerts';
 const webPush=()=>!NATIVE&&'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&!!VAPID;
