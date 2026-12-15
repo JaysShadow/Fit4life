@@ -5,7 +5,7 @@ A private 30-day fitness challenge app for Sushy, with Jay cheering her on.
 - Daily checklist: 10,000 steps, 300 squats, gym (Mon–Sat)
 - Rewards: ₹600 per full day, bonuses at 15/20/25/30 days, ₹100 hat-tricks (max ₹31,000), paid only after 15 full days
 - Grand prize: iPhone for 28 full days including a 21-day streak
-- Brand rewards: Nykaa ₹5,000 voucher (5,00,000 steps), la Vie en Rose $200 gift (11,000 squats)
+- Brand rewards: Nykaa ₹5,000 voucher (5,00,000 steps), Nykaa ₹10,000 voucher (15,000 squats)
 - Swipeable charts, calendar, celebrations, and a cheer wall with reactions and messages
 
 ## Layout

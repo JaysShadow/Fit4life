@@ -99,6 +99,10 @@ input[type=number]{font:inherit;font-size:16px;width:100%;min-height:44px;border
 .nyk .wm{font-size:34px;font-weight:800;letter-spacing:-1px;color:#fc2779;line-height:1}
 .nyk .pt{background:#fc277922}.nyk .pt span{background:linear-gradient(90deg,#fc2779,#ff8ab8)}.nyk .won{background:#fc2779;color:#fff}
 .nyk.got{box-shadow:0 0 0 2px #fc2779,0 20px 50px #fc277940}
+.nyk2{background:radial-gradient(circle at 90% 10%,#ff5fa2 0,transparent 50%),linear-gradient(140deg,#4a0b2a,#8a1250);color:#ffe3ef}
+.nyk2 .wm{font-size:34px;font-weight:800;letter-spacing:-1px;color:#ff9cc6;line-height:1}
+.nyk2 .pt{background:#ffffff1c}.nyk2 .pt span{background:linear-gradient(90deg,#fc2779,#ffb3d1)}.nyk2 .won{background:#fc2779;color:#fff}
+.nyk2.got{box-shadow:0 0 0 2px #fc2779,0 20px 50px #fc277955}
 .lvr{background:radial-gradient(circle at 90% 10%,#a8384f 0,transparent 50%),linear-gradient(140deg,#2a0e16,#55192a);color:#f8dfe2}
 .lvr .wm{font-family:"Cormorant Garamond",Georgia,serif;font-size:36px;font-weight:600;font-style:italic;letter-spacing:.5px;line-height:1;color:#f4c9cf}
 .lvr .wm em{font-style:normal;color:#e7b07a;padding:0 4px}
@@ -325,14 +329,14 @@ input[type=number]{font:inherit;font-size:16px;width:100%;min-height:44px;border
       <div class="pl"><span class="num" id="nTxt">0 / 5,00,000 steps</span><span id="nLeft"></span></div>
       <span class="won">Unlocked</span>
     </article>
-    <article class="perk lvr" id="perkL">
-      <svg class="art" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#f4c9cf" stroke-width="2.5" opacity=".55" stroke-linecap="round"><path d="M50 30c10 0 16 7 16 15s-7 15-16 15-16-7-16-15 6-15 16-15z"/><path d="M50 38c5 0 8 4 8 8s-4 7-8 7-8-3-8-7"/><path d="M47 45c0-3 2-4 4-4"/><path d="M50 60v32M50 76c-8-6-16-4-18 0 6 3 13 3 18 0zM50 70c7-6 15-5 17-1-5 3-12 4-17 1z"/></g></svg>
+    <article class="perk nyk2" id="perkL">
+      <svg class="art" viewBox="0 0 100 100" aria-hidden="true"><rect x="22" y="40" width="56" height="44" rx="6" fill="#ff9cc6" opacity=".18"/><rect x="18" y="30" width="64" height="14" rx="4" fill="#ff9cc6" opacity=".3"/><rect x="46" y="30" width="8" height="54" fill="#ff9cc6" opacity=".45"/><path d="M50 30c-8-14-22-10-16-2 3 3 10 3 16 2zm0 0c8-14 22-10 16-2-3 3-10 3-16 2z" fill="#ff9cc6" opacity=".55"/></svg>
       <span class="kick">Squats reward</span>
-      <div class="wm">la Vie <em>en</em> Rose</div>
-      <h3>$200 gift</h3>
-      <p>Do 11,000+ squats this month and it's yours.</p>
+      <div class="wm">Nykaa</div>
+      <h3>₹10,000 voucher</h3>
+      <p>Do 15,000+ squats this month (500 a day) and it's yours.</p>
       <div class="pt"><span id="lBar"></span></div>
-      <div class="pl"><span class="num" id="lTxt">0 / 11,000 squats</span><span id="lLeft"></span></div>
+      <div class="pl"><span class="num" id="lTxt">0 / 15,000 squats</span><span id="lLeft"></span></div>
       <span class="won">Unlocked</span>
     </article>
   </section>
@@ -420,7 +424,7 @@ input[type=number]{font:inherit;font-size:16px;width:100%;min-height:44px;border
           <li>Rewards are banked daily, but paid only if you reach 15 full days.</li>
           <li>iPhone: one unbroken 21-day streak of full days (steps + squats), plus 50 gym hours in the month.</li>
           <li>Nykaa ₹5,000 voucher: 5,00,000+ steps in the month.</li>
-          <li>la Vie en Rose $200 gift: 11,000+ squats in the month.</li>
+          <li>Nykaa ₹10,000 voucher: 15,000+ squats in the month.</li>
         </ul>
       </section>
       <div class="foot"><span id="lastUpd">Shared progress, saved live.</span><button class="ghost" id="copyBtn">Copy backup</button></div>
@@ -462,7 +466,7 @@ input[type=number]{font:inherit;font-size:16px;width:100%;min-height:44px;border
 <script>
 {
 const LOCAL='ff30_local_v3';
-const START=new Date(2026,11,10),DAYS=30,DAILY=600,MIN=15,PH_STREAK=21,GYM_HRS=50,HAT=100,NYK_STEPS=500000,LVR_SQUATS=11000;
+const START=new Date(2026,11,10),DAYS=30,DAILY=600,MIN=15,PH_STREAK=21,GYM_HRS=50,HAT=100,NYK_STEPS=500000,LVR_SQUATS=15000;
 const TIERS=[[15,2000,'Eligibility bonus','Unlocks all daily pay','flower'],[20,2500,'20-day bonus','Two-thirds there','firework'],[25,3500,'25-day bonus','Elite consistency','firework'],[30,4000,'Perfect 30 bonus','Every single day','trophy']];
 const QUOTES=["Show up. That's the win.","Small steps. Big change.","Promise kept, day by day.","Strong is built, not born.","Done beats perfect.","Your future self is watching.","One more rep. One more day.","Discipline is self-love.","Sweat now, shine later.","Keep the streak alive.","Progress, not perfection.","Halfway is still forward.","You're harder to stop now.","Consistency compounds.","Tired? Do it anyway.","Proud is earned. Earn it.","Today counts.","Move like you mean it.","Stronger than your excuses.","Little by little, a lot.","Make yourself proud.","The habit is the reward.","Finish what you started.","Strong body, calm mind.","You've got this.","Every step is a vote for you.","Almost there. Don't slow down.","Last week, best week.","Two days. Full send.","You did it. Legend."];
 const ICONS={
@@ -680,9 +684,9 @@ function render(){
 
   // perks
   $('nBar').style.width=Math.min(1,S.steps/NYK_STEPS)*100+'%';$('nTxt').textContent=`${S.steps.toLocaleString('en-IN')} / 5,00,000 steps`;
-  $('nLeft').textContent=S.nyk?'Voucher unlocked':`${(NYK_STEPS-S.steps).toLocaleString('en-IN')} to go`;$('perkN').classList.toggle('got',S.nyk);
-  $('lBar').style.width=Math.min(1,S.squats/LVR_SQUATS)*100+'%';$('lTxt').textContent=`${S.squats.toLocaleString('en-IN')} / 11,000 squats`;
-  $('lLeft').textContent=S.lvr?'Gift unlocked':`${(LVR_SQUATS-S.squats).toLocaleString('en-IN')} to go`;$('perkL').classList.toggle('got',S.lvr);
+  $('nLeft').textContent=S.nyk?'':`${(NYK_STEPS-S.steps).toLocaleString('en-IN')} to go`;$('perkN').classList.toggle('got',S.nyk);
+  $('lBar').style.width=Math.min(1,S.squats/LVR_SQUATS)*100+'%';$('lTxt').textContent=`${S.squats.toLocaleString('en-IN')} / 15,000 squats`;
+  $('lLeft').textContent=S.lvr?'':`${(LVR_SQUATS-S.squats).toLocaleString('en-IN')} to go`;$('perkL').classList.toggle('got',S.lvr);
 
   // charts
   charts(S,t);
@@ -752,7 +756,7 @@ let feed={},rxs={},replyTo=null,unread=0;
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const RX=[['heart','❤️'],['clap','👏'],['fire','🔥']];
 const EVK={steps:['small','Sushy finished 10,000 steps','balloon'],squats:['small','Sushy finished 300 squats','firework'],gym:['small','Sushy went to the gym','trophy'],gym50:['big','Sushy finished 50 gym hours','trophy'],
- day:['big','Sushy finished a full day · +₹600','balloon'],hat:['big','Sushy hit a hat-trick · +₹100','firework'],nyk:['big','Sushy finished 5 lakh steps · Nykaa voucher won','gift'],lvr:['big','Sushy finished 11,000 squats · la Vie en Rose gift won','rose'],phone:['big','Sushy finished the iPhone challenge!','phone']};
+ day:['big','Sushy finished a full day · +₹600','balloon'],hat:['big','Sushy hit a hat-trick · +₹100','firework'],nyk:['big','Sushy finished 5 lakh steps · Nykaa voucher won','gift'],lvr:['big','Sushy finished 15,000 squats · Nykaa ₹10,000 voucher won','gift'],phone:['big','Sushy finished the iPhone challenge!','phone']};
 function dayLabel(k){const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})}
 function post(id,doc){put('feed',id,{...doc,at:Date.now(),by:WHO||'Sushy'})}
 function drop(id){del('feed',id)}
@@ -810,7 +814,7 @@ function react(b,a,wasQ,isQ,p,n){
   }
   if(!b.gym50&&a.gym50)return show('trophy',{amt:'50 gym hours',title:'50 hours at the gym!',text:`Gym goal for the iPhone done. Now keep that streak going.`},()=>{fireworks(6);confetti(160,true)});
   if(!b.nyk&&a.nyk)return show('gift',{amt:'Nykaa ₹5,000 voucher',title:'5 lakh steps!',text:`${a.steps.toLocaleString('en-IN')} steps this month. Treat yourself.`},()=>{petals(120,['#fc2779','#ff8ab8','#ffd3e5','#ffffff','#ffb3d1']);confetti(160,true)});
-  if(!b.lvr&&a.lvr)return show('rose',{amt:'la Vie en Rose $200 gift',title:'11,000 squats!',text:`${a.squats.toLocaleString('en-IN')} squats this month. Strong and gorgeous.`},()=>{petals(140,['#a8384f','#d9536f','#f4c9cf','#7a1c30','#e7b07a'],true);balloons(10)});
+  if(!b.lvr&&a.lvr)return show('gift',{amt:'Nykaa ₹10,000 voucher',title:'15,000 squats!',text:`${a.squats.toLocaleString('en-IN')} squats this month. Strong and gorgeous.`},()=>{petals(140,['#fc2779','#ff8ab8','#ffd3e5','#8a1250','#ffffff'],true);balloons(10)});
   const ht=a.hat>b.hat;
   if(!wasQ&&isQ)return show(ht?'firework':'balloon',{amt:ht?'+₹600 + ₹100 hat-trick':'+₹600',title:ht?'Hat-trick!':'Day complete!',text:`${ht?'Three full days in a row. ':''}${inr(a.accrued)} banked`+(a.eligible?'.':` · paid once you hit ${MIN} full days.`)},()=>{balloons(12);if(ht)fireworks(4);else confetti(120,true)});
   if(ht){fireworks(3);toast('Hat-trick! +₹100')}

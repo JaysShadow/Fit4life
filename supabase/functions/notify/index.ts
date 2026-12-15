@@ -8,7 +8,7 @@ webpush.setVapidDetails(env("VAPID_SUBJECT") || "mailto:fit4life@example.com", e
 const EV: Record<string, string> = {
   steps: "Finished 10,000 steps 👟", squats: "Finished 300 squats 💪", gym: "Went to the gym 🏋️", gym50: "Hit 50 gym hours 🏋️",
   day: "Finished a full day · +₹600 🎉", hat: "Hit a hat-trick · +₹100 🔥", nyk: "Won the Nykaa voucher 🎁",
-  lvr: "Won the la Vie en Rose gift 🌹", phone: "Won the iPhone challenge 📱",
+  lvr: "Won the Nykaa ₹10,000 squats voucher 🎁", phone: "Won the iPhone challenge 📱",
 };
 const RX: Record<string, string> = { heart: "❤️", clap: "👏", fire: "🔥" };
 

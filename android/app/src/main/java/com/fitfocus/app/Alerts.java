@@ -71,7 +71,7 @@ final class Alerts {
             case "day": return "Finished a full day · +₹600 🎉";
             case "hat": return "Hit a hat-trick · +₹100 🔥";
             case "nyk": return "Won the Nykaa voucher 🎁";
-            case "lvr": return "Won the la Vie en Rose gift 🌹";
+            case "lvr": return "Won the Nykaa ₹10,000 squats voucher 🎁";
             case "phone": return "Won the iPhone challenge 📱";
             case "tier": return "Reached " + d.optInt("n") + " full days · ₹"
                     + NumberFormat.getInstance(new Locale("en", "IN")).format(d.optLong("amt")) + " bonus 🏆";
